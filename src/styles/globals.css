@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   ClassInsight AI - Global Design System
+   Microsoft Fluent + Azure Portal inspired
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* Azure Portal exact colors */
+  --color-accent: #0078D4;
+  --color-accent-hover: #106ebe;
+  --color-accent-pressed: #005a9e;
+  --color-accent-subtle: rgba(0, 120, 212, 0.1);
+
+  /* Neutral palette */
+  --color-bg-app: #f3f2f1;
+  --color-bg-surface: #ffffff;
+  --color-bg-canvas: #faf9f8;
+  --color-bg-subtle: #f3f2f1;
+  --color-border: #e1dfdd;
+  --color-border-subtle: #edebe9;
+
+  /* Text */
+  --color-text-primary: #201f1e;
+  --color-text-secondary: #605e5c;
+  --color-text-disabled: #a19f9d;
+  --color-text-on-accent: #ffffff;
+
+  /* Status */
+  --color-success: #107C10;
+  --color-warning: #D83B01;
+  --color-error: #a4262c;
+  --color-info: #0078D4;
+
+  /* Status subtle backgrounds */
+  --color-success-bg: #DFF6DD;
+  --color-warning-bg: #FFF4CE;
+  --color-error-bg: #FDE7E9;
+  --color-info-bg: #EFF6FC;
+
+  /* Sidebar */
+  --sidebar-width: 220px;
+  --sidebar-collapsed-width: 48px;
+  --topbar-height: 48px;
+
+  /* Shadows */
+  --shadow-sm: 0 1.6px 3.6px rgba(0,0,0,0.132), 0 0.3px 0.9px rgba(0,0,0,0.108);
+  --shadow-md: 0 3.2px 7.2px rgba(0,0,0,0.132), 0 0.6px 1.8px rgba(0,0,0,0.108);
+  --shadow-lg: 0 6.4px 14.4px rgba(0,0,0,0.132), 0 1.2px 3.6px rgba(0,0,0,0.108);
+}
+
+/* ─── Base Reset & Typography ─── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-app);
+  min-height: 100vh;
+  overflow: hidden; /* Desktop app - no body scroll */
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Scrollbar Styling ─── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8c6c4;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a19f9d;
+}
+
+/* ─── Typography Scale ─── */
+
+.text-display { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.text-title-lg { font-size: 1.286rem; font-weight: 600; line-height: 1.3; }
+.text-title { font-size: 1.143rem; font-weight: 600; line-height: 1.35; }
+.text-subtitle { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.text-body-strong { font-size: 0.857rem; font-weight: 600; line-height: 1.5; }
+.text-body { font-size: 0.857rem; font-weight: 400; line-height: 1.5; }
+.text-caption { font-size: 0.786rem; font-weight: 400; line-height: 1.5; }
+.text-caption-strong { font-size: 0.786rem; font-weight: 600; line-height: 1.5; }
+
+/* ─── Utility Classes ─── */
+
+.card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-hover {
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card-hover:hover {
+  box-shadow: var(--shadow-md);
+  border-color: #c8c6c4;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 6px 16px;
+  font-size: 0.857rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: 4px;
+  padding: 5px 16px;
+  font-size: 0.857rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--color-accent-subtle);
+}
+
+/* ─── Focus Ring Accessibility ─── */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ─── Recharts Overrides ─── */
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #edebe9;
+}
+
+.recharts-tooltip-wrapper {
+  border-radius: 4px !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.recharts-default-tooltip {
+  border: 1px solid var(--color-border) !important;
+  border-radius: 4px !important;
+  font-size: 0.786rem !important;
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+}
+
+/* ─── Status colors ─── */
+
+.status-online { color: var(--color-success); }
+.status-offline { color: var(--color-error); }
+.status-degraded { color: var(--color-warning); }
+.status-maintenance { color: #605e5c; }
+
+/* ─── Animate utilities ─── */
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.transition-fast { transition: all 0.1s ease; }
+.transition-base { transition: all 0.2s ease; }
