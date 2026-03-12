@@ -230,7 +230,6 @@ export function TeacherImpactChart({ data, height = 200 }: TeacherImpactChartPro
 
 interface HeatmapBlockProps {
   data: Array<{ row: string; col: string; value: number }>;
-  title?: string;
 }
 
 function getHeatColor(value: number): string {

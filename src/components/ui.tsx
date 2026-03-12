@@ -205,7 +205,6 @@ interface PageHeaderProps {
   title: string;
   subtitle?: string;
   children?: ReactNode;
-  backHref?: string;
 }
 
 export function PageHeader({ title, subtitle, children }: PageHeaderProps) {
@@ -233,14 +232,13 @@ interface ScoreBarProps {
 
 export function ScoreBar({ value, max = 100, color = '#0078D4', showLabel = true }: ScoreBarProps) {
   const pct = Math.round((value / max) * 100);
-  const barColor = value >= 75 ? '#107C10' : value >= 55 ? '#0078D4' : '#D83B01';
 
   return (
     <div className="flex items-center gap-2">
       <div className="flex-1 h-1.5 bg-[#e1dfdd] rounded-full overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-300"
-          style={{ width: `${pct}%`, backgroundColor: color ?? barColor }}
+          style={{ width: `${pct}%`, backgroundColor: color }}
         />
       </div>
       {showLabel && <span className="text-[11px] text-[#605e5c] font-medium w-7 text-right">{value}</span>}

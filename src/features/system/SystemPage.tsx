@@ -2,7 +2,7 @@
  * System Screen - Platform monitoring and settings overview
  */
 
-import { CheckCircle, AlertCircle, Settings, Shield, Bell, Users, Database, Cloud, Activity } from 'lucide-react';
+import { CheckCircle, AlertCircle, Settings, Shield, Bell, Users, Database, Cloud, Activity, type LucideIcon } from 'lucide-react';
 import { PageHeader, SectionCard, StatusBadge } from '@/components/ui';
 
 interface ServiceStatus {
@@ -11,7 +11,7 @@ interface ServiceStatus {
   status: 'operational' | 'degraded' | 'down' | 'maintenance';
   latency?: string;
   uptime?: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
+  icon: LucideIcon;
 }
 
 const serviceStatuses: ServiceStatus[] = [
@@ -111,12 +111,12 @@ export function SystemPage() {
         {/* Organization settings */}
         <SectionCard title="Organization Settings" subtitle="Platform-wide configuration">
           <div className="space-y-3">
-            {[
-              { icon: Users, label: 'User Roles & Permissions', desc: 'Manage platform owner, admin, and teacher roles', badge: '3 roles' },
-              { icon: Bell, label: 'Notification Preferences', desc: 'Configure alert thresholds and delivery methods', badge: null },
-              { icon: Shield, label: 'Privacy & Data Settings', desc: 'Data retention, anonymization, and access controls', badge: 'GDPR' },
-              { icon: Database, label: 'API Connectivity', desc: 'Backend API endpoint configuration', badge: 'Connected' },
-            ].map(item => {
+            {([
+              { icon: Users as LucideIcon, label: 'User Roles & Permissions', desc: 'Manage platform owner, admin, and teacher roles', badge: '3 roles' },
+              { icon: Bell as LucideIcon, label: 'Notification Preferences', desc: 'Configure alert thresholds and delivery methods', badge: null },
+              { icon: Shield as LucideIcon, label: 'Privacy & Data Settings', desc: 'Data retention, anonymization, and access controls', badge: 'GDPR' },
+              { icon: Database as LucideIcon, label: 'API Connectivity', desc: 'Backend API endpoint configuration', badge: 'Connected' },
+            ] as { icon: LucideIcon; label: string; desc: string; badge: string | null }[]).map(item => {
               const Icon = item.icon;
               return (
                 <div key={item.label} className="flex items-start gap-3 p-3 rounded border border-[#edebe9] hover:border-[#c8c6c4] hover:bg-[#faf9f8] cursor-pointer transition-all">

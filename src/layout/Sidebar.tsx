@@ -13,13 +13,14 @@ import {
   BarChart3,
   Monitor,
   Settings,
+  type LucideIcon,
 } from 'lucide-react';
 import clsx from 'clsx';
 
 interface NavItem {
   label: string;
   path: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
+  icon: LucideIcon;
 }
 
 const navItems: NavItem[] = [
